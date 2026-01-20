@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Talking World Knowledge AI</title>
+</head>
+
+<body style="font-family:Arial; background:#eaf2ff; text-align:center; padding:30px;">
+
+<h1>Talking World Knowledge AI</h1>
+<p>Ask about animals, countries, empires, presidents, who, when, where, color, size, or speed.</p>
+
+<input id="question" type="text" placeholder="Ask a question..."
+style="width:80%; max-width:520px; padding:10px; font-size:16px;">
+
+<br><br>
+
+<button id="askBtn" style="padding:10px 20px; font-size:16px;">
+Ask
+</button>
+
+<p id="answer"
+style="margin-top:25px; background:white; padding:15px; font-size:18px;">
+Waiting for your question…
+</p>
+
+<script>
+const btn = document.getElementById("askBtn");
+const output = document.getElementById("answer");
+
+function speak(text) {
+  window.speechSynthesis.cancel();
+  const msg = new SpeechSynthesisUtterance(text);
+  msg.lang = "en-US";
+  window.speechSynthesis.speak(msg);
+}
+
+btn.addEventListener("click", function () {
+  const q = document.getElementById("question").value.toLowerCase();
+  let a = "";
+
+  /* ---------- CONTINENTS ---------- */
+  if (q.includes("continents")) {
+    a = "The seven continents are Africa, Antarctica, Asia, Europe, North America, South America, and Australia.";
+  }
+
+  /* ---------- WHERE ---------- */
+  else if (q.startsWith("where is")) {
+    if (q.includes("usa") || q.includes("united states")) a = "The United States is in North America.";
+    else if (q.includes("france")) a = "France is in Europe.";
+    else if (q.includes("china")) a = "China is in Asia.";
+    else if (q.includes("brazil")) a = "Brazil is in South America.";
+    else if (q.includes("egypt")) a = "Egypt is in North Africa.";
+    else a = "That place is on Earth and belongs to a continent.";
+  }
+
+  /* ---------- US PRESIDENTS ---------- */
+  else if (q.includes("first president")) {
+    a = "George Washington was the first President of the United States.";
+  }
+  else if (q.includes("lincoln")) {
+    a = "Abraham Lincoln was the 16th President of the United States.";
+  }
+  else if (q.includes("list presidents")) {
+    a = "Some US presidents include George Washington, Thomas Jefferson, Abraham Lincoln, Theodore Roosevelt, Franklin D. Roosevelt, John F. Kennedy, Ronald Reagan, Barack Obama, Donald Trump, and Joe Biden.";
+  }
+
+  /* ---------- EMPIRES ---------- */
+  else if (q.includes("roman empire")) {
+    a = "The Roman Empire began around 27 BC under Augustus Caesar.";
+  }
+  else if (q.includes("ancient egypt")) {
+    a = "Ancient Egypt began around 3100 BC along the Nile River.";
+  }
+  else if (q.includes("ancient greece")) {
+    a = "Ancient Greece began around 800 BC with city-states like Athens and Sparta.";
+  }
+  else if (q.includes("empire")) {
+    a = "An empire is a group of lands ruled by one government or leader.";
+  }
+
+  /* ---------- ANIMALS ---------- */
+  else if (q.includes("color") && q.includes("shark")) {
+    a = "Sharks are usually gray, blue, or white.";
+  }
+  else if (q.includes("shark")) {
+    a = "Sharks are ocean predators with sharp teeth.";
+  }
+  else if (q.includes("whale")) {
+    a = "Whales are the largest animals ever to live on Earth.";
+  }
+  else if (q.includes("dolphin")) {
+    a = "Dolphins are very intelligent sea mammals.";
+  }
+  else if (q.includes("lion")) {
+    a = "Lions are powerful land animals known as kings of the jungle.";
+  }
+  else if (q.includes("cheetah")) {
+    a = "Cheetahs are the fastest land animals.";
+  }
+  else if (q.includes("megalodon")) {
+    a = "Megalodon was a giant prehistoric shark about sixty feet long.";
+  }
+
+  /* ---------- WHO / WHEN ---------- */
+  else if (q.startsWith("who")) {
+    a = "That question is asking about a person or group from history.";
+  }
+  else if (q.startsWith("when")) {
+    a = "That question is asking about a time in history.";
+  }
+
+  /* ---------- DEFAULT ---------- */
+  else {
+    a = "Try asking who, when, where, color, size, speed, animals, empires, or presidents.";
+  }
+
+  output.innerText = a;
+  speak(a);
+});
+</script>
+
+</body>
+</html>
